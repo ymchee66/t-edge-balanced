@@ -26,7 +26,7 @@ $4 \le k \le \binom{n}{2}/2$ is *admissible* if $a^*$ and $c^*$ are integers.
 - `src/degseq.py`: Phase 1 of the search. Finds a graphical degree sequence with the forced values of $\sum \binom{d_i}{2}$ and $\sum \binom{d_i}{3}$.
 - `src/swap3.cpp`: Phase 2 of the search. Simulated annealing over degree-preserving double-edge swaps, steering the triangle count and $R$ to their forced values. Writes the graph in graph6 format.
 - `src/run.sh`: runs both phases.
-- `src/verify3.cpp`: an independent check. Reads a graph in graph6 format and computes its numbers of subgraphs isomorphic to $K_3$, $P_4$, $K_{1,3}$, $P_3 \cup K_2$, and $3K_2$ from the definitions, and compares them with the forced values.
+- `src/verify3.cpp`: an independent check. Reads a graph in graph6 format, computes its numbers of subgraphs isomorphic to $P_3$, $K_3$, $P_4$, $K_{1,3}$, and $P_3 \cup K_2$ from the edge set, obtains the number of subgraphs isomorphic to $3K_2$ from Lemma 3.2 of the paper, and compares all six with the forced values.
 - `results/`: the 3-edge-balanced graphs in graph6 format, one for each of the 36 admissible pairs with $n \le 3000$.
 
 ## Requirements
@@ -52,7 +52,7 @@ NetworkX (`networkx.read_graph6`).
 
 Each graph below has trivial automorphism group, so it gives a graphical
 3-$(N,k,\lambda)$ design with $N = \binom{n}{2}$, consisting of $n!$ blocks, with
-$\lambda = 6(n-3)!\,c^*$.
+$\lambda = 6(n-3)!\,c^* = 8k(k-1)(k-2)(n-3)!/((n+1)(n^2-n-4))$ (Corollary 4.2 of the paper).
 
 | $n$ | $k$ | $N$ | $\lambda$ | File |
 |---:|---:|---:|---:|---|
